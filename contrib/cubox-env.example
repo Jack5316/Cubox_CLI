@@ -1,0 +1,24 @@
+# Cubox CLI — shell snippet for global use
+# Copy to ~/.cubox-env (or merge into ~/.zshrc / ~/.bashrc), then:
+#   echo '[ -f ~/.cubox-env ] && . ~/.cubox-env' >> ~/.zshrc
+#
+# 1) API token (required for save/rss). Replace with your URL from Cubox → Preferences → Extensions → API
+export CUBOX_API="https://cubox.pro/c/api/save/<your-token>"
+
+# 2) PATH: pick ONE approach so `cubox` is found
+#
+#    A) If you used `go install` from this repo (default Go layout):
+# export PATH="$PATH:$HOME/go/bin"
+#
+#    B) If you used `make install-prefix PREFIX=$HOME/.local`:
+# export PATH="$PATH:$HOME/.local/bin"
+#
+#    C) If `go env GOBIN` is set, add that directory instead of $HOME/go/bin
+
+# 3) Optional symlink (no PATH change): after install, run once:
+#    ln -sf "$(command -v cubox)" /usr/local/bin/cubox
+#    # or: sudo ln -sf "$HOME/go/bin/cubox" /usr/local/bin/cubox
+
+# 4) Optional alias / function
+# alias cb='cubox'
+# cuboxurl() { cubox "$1" -title "${2:-}"; }
